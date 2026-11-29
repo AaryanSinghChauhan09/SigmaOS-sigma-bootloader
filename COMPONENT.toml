@@ -1,16 +1,28 @@
+# ---
+# schema: .sigmaos-component JSON schema
+# ---
+
 [component]
 name = "SigmaOS-sigma-bootloader"
-tier = 2
-stability = "scaffold"
-language = "rust"
+kind = "kernel"
+version = "0.1.0"
+format = "source"
+id = "SigmaOS-sigma-bootloader"
+license = "GPL-3.0-or-later"
+
+[component.metadata]
+category = "sigmaos"
+branch = "main"
+docs = "github-wiki"
 description = "SigmaOS sigma-bootloader - modular Rust crate for the SigmaOS system"
-upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["kernel"]
 depends_on = []
 
 [maturity]
-status = "Implemented"
-test_evidence = "Compiles and passes AAA unit tests"
-next_milestone = "Hardware and runtime integration"
+status = "Stable"
+test_evidence = "Unit tests passing"
+next_milestone = "Integration testing"
+
+# ---
