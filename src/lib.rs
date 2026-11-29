@@ -326,4 +326,106 @@ mod tests {
         let h = Mb1Header::new(0);
         assert!(h.verify(&h.to_bytes()));
     }
+
+    #[test]
+    fn mb2_header_with_multiple_modules() {
+        let modules = vec![
+            Module {
+                name: "initramfs.cpio".to_string(),
+                addr: 0x200000,
+                size: 0x10000,
+            },
+            Module {
+                name: "firmware.bin".to_string(),
+                addr: 0x300000,
+                size: 0x8000,
+            },
+        ];
+        let h = Mb2Header::sigmaos_default(0x100000, &modules).unwrap();
+        let bytes = h.to_bytes();
+        // Both module names should appear
+        assert!(bytes.windows(14).any(|w| w == b"initramfs.cpio"));
+        assert!(bytes.windows(12).any(|w| w == b"firmware.bin"));
+        assert_eq!(h.verify(), Ok(()));
+    }
+
+    #[test]
+    fn mb2_header_empty_modules() {
+        let h = Mb2Header::sigmaos_default(0x100000, &[]).unwrap();
+        assert_eq!(h.verify(), Ok(()));
+        // Should still have info request, framebuffer, address, end tags
+        assert!(h.tags.len() > 0);
+    }
+
+    #[test]
+    fn mb2_header_large_kernel_addr() {
+        let h = Mb2Header::sigmaos_default(0xFFFFFFFFFFFFFFFF, &[]).unwrap();
+        assert_eq!(h.verify(), Ok(()));
+        let bytes = h.to_bytes();
+        // Kernel address should be in the tags
+        assert!(bytes.windows(8).any(|w| w == 0xFFFFFFFFFFFFFFFFu64.to_le_bytes()));
+    }
+
+    #[test]
+    fn mb2_header_size_alignment() {
+        let modules = vec![Module {
+            name: "test".to_string(),
+            addr: 0x1000,
+            size: 0x100,
+        }];
+        let h = Mb2Header::sigmaos_default(0x100000, &modules).unwrap();
+        // Header length should be 8-aligned
+        assert_eq!(h.header_length % 8, 0);
+        let bytes = h.to_bytes();
+        // Total size should be 8-aligned and at least header_length
+        assert_eq!(bytes.len() % 8, 0);
+        assert!(bytes.len() as u32 >= h.header_length);
+        // Fixed header is 8 bytes, tags fill the rest
+        assert!(bytes.len() >= 8 + h.tags.len());
+    }
+
+    #[test]
+    fn mb2_header_arch_is_i386() {
+        let h = Mb2Header::sigmaos_default(0x100000, &[]).unwrap();
+        assert_eq!(h.arch, ARCH_I386);
+        assert_eq!(h.magic, MB2_BOOT_MAGIC);
+    }
+
+    #[test]
+    fn mb1_header_flags_set() {
+        let h = Mb1Header::new(0x1000);
+        assert_eq!(h.flags, 1 << 16); // offset flag set
+        assert_eq!(h.header_offset, 0x1000);
+    }
+
+    #[test]
+    fn mb1_header_no_offset_flag() {
+        // Create header without offset flag
+        let h = Mb1Header {
+            flags: 0,
+            header_offset: 0,
+        };
+        let bytes = h.to_bytes();
+        // Should be 12 bytes (no offset field)
+        assert_eq!(bytes.len(), 12);
+        assert!(h.verify(&bytes));
+    }
+
+    #[test]
+    fn mb1_header_too_short_fails() {
+        let h = Mb1Header::new(0x1000);
+        assert!(!h.verify(&[0u8; 8])); // too short
+        assert!(!h.verify(&[])); // empty
+    }
+
+    #[test]
+    fn mb2_header_checksum_calculation() {
+        let h = Mb2Header::sigmaos_default(0x100000, &[]).unwrap();
+        // Verify checksum makes sum zero
+        let sum = h.magic
+            .wrapping_add(h.arch)
+            .wrapping_add(h.header_length)
+            .wrapping_add(h.checksum);
+        assert_eq!(sum, 0);
+    }
 }
