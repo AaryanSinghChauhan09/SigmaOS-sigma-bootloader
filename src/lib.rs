@@ -363,7 +363,9 @@ mod tests {
         assert_eq!(h.verify(), Ok(()));
         let bytes = h.to_bytes();
         // Kernel address should be in the tags
-        assert!(bytes.windows(8).any(|w| w == 0xFFFFFFFFFFFFFFFFu64.to_le_bytes()));
+        assert!(bytes
+            .windows(8)
+            .any(|w| w == 0xFFFFFFFFFFFFFFFFu64.to_le_bytes()));
     }
 
     #[test]
@@ -422,7 +424,8 @@ mod tests {
     fn mb2_header_checksum_calculation() {
         let h = Mb2Header::sigmaos_default(0x100000, &[]).unwrap();
         // Verify checksum makes sum zero
-        let sum = h.magic
+        let sum = h
+            .magic
             .wrapping_add(h.arch)
             .wrapping_add(h.header_length)
             .wrapping_add(h.checksum);
