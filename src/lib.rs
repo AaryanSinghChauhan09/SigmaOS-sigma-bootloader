@@ -354,7 +354,7 @@ mod tests {
         let h = Mb2Header::sigmaos_default(0x100000, &[]).unwrap();
         assert_eq!(h.verify(), Ok(()));
         // Should still have info request, framebuffer, address, end tags
-        assert!(h.tags.len() > 0);
+        assert!(!h.tags.is_empty());
     }
 
     #[test]
