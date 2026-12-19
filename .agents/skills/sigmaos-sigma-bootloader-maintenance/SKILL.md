@@ -1,6 +1,6 @@
 ---
 name: sigmaos-sigma-bootloader-maintenance
-description: Maintain SigmaOS-sigma-bootloader (sigmaos): Maintain SigmaOS-sigma-bootloader implementation, tests, security, and SigmaOS fleet parity.
+description: "Maintain SigmaOS-sigma-bootloader (sigmaos): Maintain SigmaOS-sigma-bootloader implementation, tests, security, and SigmaOS fleet parity."
 ---
 
 # SigmaOS-sigma-bootloader Maintenance & Parity Skill
