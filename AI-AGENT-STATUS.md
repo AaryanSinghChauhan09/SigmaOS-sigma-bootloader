@@ -7,8 +7,8 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-sigma-bootloader
-- **Description:** (no description)
-- **Implementation:** Rust crate — 1 source file(s), ~434 LOC
+- **Description:** SigmaOS sigma-bootloader - modular Rust crate for the SigmaOS system
+- **Implementation:** Rust — 2 source file(s), ~487 LOC + 1 shell script(s), ~79 LOC
 - **Language:** rust · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 2
 - **Last commit:** docs(readme): document MB2 header/tag generator + research-track scope (2026-12-20)
