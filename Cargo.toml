@@ -3,7 +3,7 @@ name = "sigmaos-sigma-bootloader"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS bootloader — Multiboot2 header/tag generation and kernel handoff"
+description = "SigmaOS sigma-bootloader - modular Rust crate for the SigmaOS system"
 
 [lib]
 name = "sigma_bootloader"
