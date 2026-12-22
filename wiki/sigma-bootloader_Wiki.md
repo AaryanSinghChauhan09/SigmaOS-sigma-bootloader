@@ -4,7 +4,7 @@ SigmaOS sigma-bootloader - modular Rust crate for the SigmaOS system
 
 ## Component contract
 
-- **Provides:** kernel
+- **Provides:** `kernel`
 - **Maturity:** Stable
 
 ## Engineering principles
