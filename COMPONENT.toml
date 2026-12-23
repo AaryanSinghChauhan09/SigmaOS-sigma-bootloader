@@ -8,6 +8,7 @@ kind = "kernel"
 version = "0.1.0"
 format = "source"
 id = "SigmaOS-sigma-bootloader"
+language = "rust"
 license = "GPL-3.0-or-later"
 
 description = "Multiboot2 boot header and tag generation \u2014 produces the MB2 header embedded in the kernel image (magic, arch, header length, checksum, header tags for framebuffer, memory map, and module loading)"
