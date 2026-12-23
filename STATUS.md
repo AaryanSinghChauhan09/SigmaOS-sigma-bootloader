@@ -62,6 +62,14 @@ Architectural and reliability patterns inspired by mature open-source components
 2. Add QEMU/OVMF hardware-in-the-loop and fault-injection tests covering corrupted metadata and partial-write recovery.
 3. Integrate cleanly with `SigmaOS-system` and `SigmaOS-ISO` boot profiles for end-to-end verified boot.
 
+### Debian-Track Readiness (Debian/Mint-style stability)
+
+1. **Boot chain parity** — the Debian trixie ISO boots via isolinux
+   (BIOS) and GRUB EFI (UEFI); any SigmaOS bootloader work must slot
+   into that chain without breaking `debian-installer-e2e.yml`.
+2. **Verification** — keep `boot-smoke`/installer-e2e gates green on
+   both firmware paths before extending the bootloader surface.
+
 <!-- sigmaos-whats-next:begin -->
 
 ## What's next
