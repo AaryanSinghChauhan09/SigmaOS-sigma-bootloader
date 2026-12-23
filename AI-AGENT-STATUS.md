@@ -7,12 +7,12 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-sigma-bootloader
-- **Description:** SigmaOS sigma-bootloader - modular Rust crate for the SigmaOS system
+- **Description:** Multiboot2 boot header and tag generation — produces the MB2 header embedded in the kernel image (magic, arch, header length, checksum, header tags for framebuffer, memory map, and module loading)
 - **Implementation:** Rust — 2 source file(s), ~487 LOC + 1 shell script(s), ~79 LOC
 - **Language:** rust · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 2
 - **Last commit:** fix: replace scaffold Apache-2.0 LICENSE with GPL-3.0-or-later text (2026-12-22)
-- **Working tree:** clean
+- **Working tree:** 4 uncommitted change(s)
 
 ## Connection status
 

@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** SigmaOS sigma-bootloader - modular Rust crate for the SigmaOS system
+- **Description:** Multiboot2 boot header and tag generation — produces the MB2 header embedded in the kernel image (magic, arch, header length, checksum, header tags for framebuffer, memory map, and module loading)
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-sigma-bootloader` · Version `0.1.0` · Kind `kernel` · Category `sigmaos`
 - **Declared Maturity:** `Stable` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
