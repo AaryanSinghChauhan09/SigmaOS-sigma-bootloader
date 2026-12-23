@@ -35,6 +35,12 @@ cargo build --offline --lib   # no_std crate — test the lib target
 cargo test --offline --lib
 ```
 
+## What's next
+
+- Declared next milestone: Integration testing
+- Regression-watch: keep parity audits green, respond to fleet issues, and document behavior changes in `wiki/`.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
 ## See Also
 
 - [SigmaOS-sigma-kernel](https://github.com/AaryanSinghChauhan09/SigmaOS-sigma-kernel) — microkernel this header boots
